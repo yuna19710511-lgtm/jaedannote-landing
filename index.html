@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 재단노트 — 도면 한 장이면 재단 계획 끝</title>
-<meta name="description" content="도면 사진이나 말로 부품을 넣으면 원장 배치, 재단 도면, 재단 횟수, 재단비까지 한 번에 정리하는 재단 계획 앱.">
+<title>AI 재단노트 — 손으로 쓴 도면도, 말 한마디도 알아듣는 재단 계획 앱</title>
+<meta name="description" content="종이에 손으로 쓴 도면을 사진으로 찍거나 말로 부품을 불러 주면 AI가 알아듣고, 원장 배치, 재단 도면, 재단 횟수, 재단비까지 한 번에 정리하는 재단 계획 앱.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
+<canvas id="gl" class="gl" aria-hidden="true"></canvas>
 <header class="nav">
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AI 재단노트</a>
   <a class="nav-cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">이용권 받기</a>
@@ -19,10 +22,54 @@
   <!-- 1. 첫 화면 -->
   <section class="intro">
     <div class="intro-grid" aria-hidden="true"></div>
-    <p class="eyebrow">CUTTING PLAN · AI WORKFLOW</p>
-    <h1>도면 한 장이면,<br><em>재단 계획 끝.</em></h1>
-    <p class="lead">부품만 넣으면 원장 배치, 재단 도면, 재단 횟수, 재단비까지<br class="pc">한 번에 정리해 드려요.</p>
-    <div class="scroll-hint"><span>스크롤해서 재단 과정을 보세요</span><i aria-hidden="true"></i></div>
+    <p class="eyebrow">AI 재단노트 · CUTTING PLAN</p>
+    <h1>손으로 쓴 도면도,<br>말 한마디도<br><em>AI가 알아듣습니다.</em></h1>
+    <p class="lead">현장 종이 도면을 사진으로 찍거나 부품을 말로 불러 주세요. <br class="pc">원장 배치, 재단 도면, 재단 횟수, 재단비까지 한 번에 정리해요.</p>
+    <div class="hero-chips"><span>📷 손글씨 도면 사진 인식</span><span>🎤 말로 부품 입력 · 수정</span></div>
+    <div class="scroll-hint"><span>스크롤해서 보세요</span><i aria-hidden="true"></i></div>
+  </section>
+
+  <!-- 1.5 핵심 기능: 사진 한 장 / 말 한마디 -->
+  <section class="ai" id="ai">
+    <header class="ai-head">
+      <p class="eyebrow">AI INPUT · 현장 그대로</p>
+      <h2>타이핑은 그만.<br><em>찍고, 말하면 끝.</em></h2>
+      <p class="lead">현장에서 쓰던 종이 도면 그대로, 하던 말 그대로. 재단노트의 AI가 알아듣고 부품 목록을 만들어요.</p>
+    </header>
+
+    <div class="demo demo-photo">
+      <div class="demo-txt">
+        <b class="tag">📷 사진 한 장</b>
+        <h3>현장에서 손으로 쓴 도면,<br>사진만 찍으세요</h3>
+        <p>손글씨 숫자와 메모를 AI가 읽어서 부품 목록으로 바꿔요. 알아보기 애매한 숫자는 <mark>노란색</mark>으로 표시해서 도면과 비교해 확인할 수 있어요.</p>
+      </div>
+      <div class="demo-vis">
+        <div class="photo"><svg class="paper" viewBox="0 0 600 640" role="img" aria-label="연필로 쓴 책장 도면과 부품 메모"></svg><i class="scanbar" aria-hidden="true"></i><span class="photo-tag">📷 현장 도면 사진</span></div>
+        <div class="result">
+          <div class="res-h"><span>AI 인식 결과</span><em class="res-state">대기</em></div>
+          <table><thead><tr><th>부품</th><th>T</th><th>가로</th><th>세로</th><th>수량</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo demo-voice">
+      <div class="demo-txt">
+        <b class="tag">🎤 말 한마디</b>
+        <h3>손이 바쁠 땐<br>말로 불러 주세요</h3>
+        <p>두께, 가로, 세로, 수량을 말하면 한 칸씩 채워져요. 틀린 건 <strong>“2번 수량 8개로”</strong>처럼 말로 고치면 돼요.</p>
+      </div>
+      <div class="demo-vis">
+        <div class="mic">
+          <div class="mic-ring" aria-hidden="true"><span>🎤</span></div>
+          <div class="wave" aria-hidden="true"></div>
+          <p class="speech" aria-live="off"></p>
+        </div>
+        <div class="result">
+          <div class="res-h"><span>부품 목록</span><em class="res-state">대기</em></div>
+          <ol class="vlist"></ol>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 2. 스크롤 재단 시뮬레이션 -->
@@ -65,6 +112,19 @@
           <div><span>재단</span><b data-k="cuts">0</b><small>회</small></div>
         </div>
       </div>
+      <div class="hud" aria-hidden="true">
+        <div class="hud-h"><i></i><span>AI CUTTING ENGINE</span><em class="hud-state">대기</em></div>
+        <ul class="hud-log">
+          <li data-at=".02">원장 규격 확인 · 2440 × 1220 · 18T</li>
+          <li data-at=".08">AI 도면 인식 · 부품 6개</li>
+          <li data-at=".26">최적 배치 계산 · 원장 1장 · 사용률 84%</li>
+          <li data-at=".32">재단 경로 생성 · 9회</li>
+          <li data-at=".53">부품 분리 · 자투리 3조각</li>
+          <li data-at=".62">조립 미리보기</li>
+          <li data-at=".93">완료 · 책장 800 × 720 × 560</li>
+        </ul>
+        <div class="hud-f"><div class="hud-bar"><b></b></div><span class="hud-pct">0%</span></div>
+      </div>
       <div class="progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
@@ -83,6 +143,8 @@
   </section>
 </main>
 <footer class="foot">© 2026 AI 재단노트 · YUNASLAB</footer>
-<script src="sim.js?v=3"></script>
+<script src="sim.js?v=4"></script>
+<script src="ai-demo.js?v=1"></script>
+<script type="module" src="scene.js?v=10"></script>
 </body>
 </html>

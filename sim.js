@@ -55,6 +55,7 @@
   const STEP_AT = [0, .14, .38, .60, .72];
 
   function render(p) {
+    if (document.documentElement.classList.contains('has3d')) return;   // 3D가 켜지면 scene.js가 맡음
     // 1) sheet + dimension lines
     const a = ease(seg(p, 0, .1));
     sheetG.style.opacity = lerp(0, 1, a) * lerp(1, .12, seg(p, .6, .7)) * lerp(1, 0, seg(p, .72, .8));
