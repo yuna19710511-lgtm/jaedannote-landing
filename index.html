@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 재단노트 — 도면 한 장이면 재단 계획 끝</title>
+<meta name="description" content="도면 사진이나 말로 부품을 넣으면 원장 배치, 재단 도면, 재단 횟수, 재단비까지 한 번에 정리하는 재단 계획 앱.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AI 재단노트</a>
+  <a class="nav-cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">이용권 받기</a>
+</header>
+
+<main id="top">
+  <!-- 1. 첫 화면 -->
+  <section class="intro">
+    <div class="intro-grid" aria-hidden="true"></div>
+    <p class="eyebrow">CUTTING PLAN · AI WORKFLOW</p>
+    <h1>도면 한 장이면,<br><em>재단 계획 끝.</em></h1>
+    <p class="lead">부품만 넣으면 원장 배치, 재단 도면, 재단 횟수, 재단비까지<br class="pc">한 번에 정리해 드려요.</p>
+    <div class="scroll-hint"><span>스크롤해서 재단 과정을 보세요</span><i aria-hidden="true"></i></div>
+  </section>
+
+  <!-- 2. 스크롤 재단 시뮬레이션 -->
+  <section class="sim" id="sim">
+    <div class="sim-stick">
+      <ol class="steps">
+        <li data-step="0"><b>01</b><h2>원장을 고르고</h2><p>2440 × 1220 원장, 두께 18T. 자주 쓰는 원장 규격을 저장해 둘 수 있어요.</p></li>
+        <li data-step="1"><b>02</b><h2>부품을 넣으면 자동 배치</h2><p>도면 사진을 찍거나 말로 불러 주면 AI가 부품을 읽고, 원장을 가장 적게 쓰도록 배치해요.</p></li>
+        <li data-step="2"><b>03</b><h2>재단선과 재단 횟수</h2><p>어디를 몇 번 자르는지 재단 도면으로 그려 주고, 재단 횟수와 재단비를 계산해요.</p></li>
+        <li data-step="3"><b>04</b><h2>부품은 나누고, 자투리는 표시</h2><p>쓰는 부품과 버리는 자투리를 한눈에. 결과는 PDF·이미지로 저장하거나 인쇄해요.</p></li>
+        <li data-step="4"><b>05</b><h2>그대로 가구가 됩니다</h2><p>계산이 맞으면 현장에서도 맞아요. 도면 한 장에서 완성 가구까지.</p></li>
+      </ol>
+      <div class="stage">
+        <svg class="board" viewBox="0 0 2800 1500" role="img" aria-label="원장 위에 부품이 배치되고 재단된 뒤 책장으로 조립되는 과정">
+          <defs>
+            <pattern id="grain" width="240" height="60" patternUnits="userSpaceOnUse">
+              <rect width="240" height="60" fill="#e6cfa8"/>
+              <path d="M0 14 C60 8 120 20 240 12 M0 34 C80 40 150 28 240 36 M0 52 C70 48 160 56 240 50" stroke="#d2b384" stroke-width="3" fill="none" opacity=".7"/>
+            </pattern>
+            <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="2800" height="1500"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="grid-lines"></g>
+          <g class="sheet-g">
+            <rect class="sheet" x="180" y="140" width="2440" height="1220" rx="6"/>
+            <g class="dims">
+              <path class="dim" d="M180 90 H2620 M180 70 V110 M2620 70 V110"/>
+              <text class="dim-t" x="1400" y="70">2440</text>
+              <path class="dim" d="M2670 140 V1360 M2650 140 H2690 M2650 1360 H2690"/>
+              <text class="dim-t" x="2720" y="760" transform="rotate(90 2720 760)">1220</text>
+            </g>
+          </g>
+          <g class="waste"></g>
+          <g class="parts"></g>
+          <g class="cuts"></g>
+          <g class="saw"><circle r="16"/></g>
+        </svg>
+        <div class="readout" aria-live="polite">
+          <div><span>원장</span><b data-k="sheet">1</b><small>장</small></div>
+          <div><span>부품</span><b data-k="parts">0</b><small>개</small></div>
+          <div><span>재단</span><b data-k="cuts">0</b><small>회</small></div>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 3. 마무리 -->
+  <section class="outro">
+    <p class="eyebrow">FOR WORKSHOPS &amp; CUTTING SHOPS</p>
+    <h2>재단소·가구 공방의<br>계산 시간을 줄여 드려요.</h2>
+    <ul class="feats">
+      <li><b>📷</b><h3>도면 사진 AI 읽기</h3><p>손글씨 도면도 사진 한 장으로 부품 목록이 돼요.</p></li>
+      <li><b>🎤</b><h3>말로 부품 넣기</h3><p>"18T, 720 곱하기 560, 두 개" 하고 말하면 끝.</p></li>
+      <li><b>📐</b><h3>배치 · 재단 횟수 · 재단비</h3><p>원장 장수와 재단 도면, 재단비를 한 번에 계산.</p></li>
+      <li><b>🖨️</b><h3>PDF · 인쇄 · 폰과 PC</h3><p>손님께 보내고, 현장에서 보고, 어느 기기에서든 이어서.</p></li>
+    </ul>
+    <a class="cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">자세한 내용 확인하기 <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="foot">© 2026 AI 재단노트 · YUNASLAB</footer>
+<script src="sim.js?v=3"></script>
+</body>
+</html>
