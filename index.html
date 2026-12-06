@@ -9,13 +9,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <canvas id="gl" class="gl" aria-hidden="true"></canvas>
 <header class="nav">
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AI 재단노트</a>
-  <a class="nav-cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">이용권 받기</a>
+  <div class="nav-btns">
+    <a class="nav-cta nav-play" href="https://play.google.com/store/apps/details?id=com.iljaltools.jaedannote" target="_blank" rel="noopener">Google Play</a>
+    <a class="nav-cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">이용권 받기</a>
+  </div>
 </header>
 
 <main id="top">
@@ -139,12 +142,15 @@
       <li><b>📐</b><h3>배치 · 재단 횟수 · 재단비</h3><p>원장 장수와 재단 도면, 재단비를 한 번에 계산.</p></li>
       <li><b>🖨️</b><h3>PDF · 인쇄 · 폰과 PC</h3><p>손님께 보내고, 현장에서 보고, 어느 기기에서든 이어서.</p></li>
     </ul>
-    <a class="cta" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">자세한 내용 확인하기 <span aria-hidden="true">↗</span></a>
+    <div class="cta-row">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.iljaltools.jaedannote" target="_blank" rel="noopener">Google Play에서 받기 <span aria-hidden="true">↗</span></a>
+      <a class="cta cta-sub" href="https://kmong.com/gig/879458" target="_blank" rel="noopener">자세한 내용 확인하기 <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </main>
 <footer class="foot">© 2026 AI 재단노트 · YUNASLAB</footer>
 <script src="sim.js?v=4"></script>
-<script src="ai-demo.js?v=1"></script>
+<script src="ai-demo.js?v=2"></script>
 <script type="module" src="scene.js?v=10"></script>
 </body>
 </html>

@@ -233,3 +233,12 @@ main, .foot { position: relative; z-index: 1; }
 
 @media (max-width: 1000px) { .demo { grid-template-columns: 1fr; } .demo-txt { text-align: center; } }
 @media (max-width: 640px) { .demo-vis { grid-template-columns: 1fr; } .photo { max-width: 360px; margin: 0 auto; } .result { min-height: 0; } }
+
+/* 12/6 Google Play 버튼 */
+.nav-btns { display: flex; gap: 8px; align-items: center; }
+.nav-play { border-color: rgba(230,207,168,.55); color: var(--wood); }
+.nav-play:hover { background: var(--wood); color: var(--bg); }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 52px; }
+.cta-row .cta { margin-top: 0; }
+.cta-sub { background: transparent; color: var(--wood); border: 1px solid rgba(230,207,168,.55); box-shadow: none; }
+@media (max-width: 480px) { .nav-btns { gap: 6px; } .nav-cta { padding: 7px 10px; font-size: 12px; white-space: nowrap; } .brand { font-size: 14px; white-space: nowrap; } }

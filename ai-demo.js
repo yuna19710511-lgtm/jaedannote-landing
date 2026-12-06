@@ -88,7 +88,7 @@
     ];
     const item = (r, i) => `<li><b>${i + 1}</b><span>18T</span><span>${r[0]} × ${r[1]}</span><span class="q">${r[2]}개</span></li>`;
     const finalState = () => { speech.innerHTML = '<span class="said">“2번 수량 8개로”</span>'; list.innerHTML = SAY.map((s, i) => item(i === 1 ? [s.row[0], s.row[1], 8] : s.row, i)).join('');
-      [...list.children].forEach(li => li.classList.add('in')); state.textContent = '부품 3종 · 12개'; state.className = 'res-state done'; };
+      [...list.children].forEach(li => li.classList.add('in')); list.children[1].classList.add('fixed'); speech.insertAdjacentHTML('afterbegin', '<small class="fix-tag">말로 고치기</small>'); state.textContent = '부품 3종 · 12개'; state.className = 'res-state done'; };
     if (reduce) finalState();
     else whenVisible(voice, async alive => {
       list.innerHTML = ''; speech.innerHTML = ''; state.textContent = '듣는 중…'; state.className = 'res-state';
